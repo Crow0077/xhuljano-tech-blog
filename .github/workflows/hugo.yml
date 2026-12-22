@@ -56,6 +56,10 @@ jobs:
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
 
+      - name: Expose wire JSON
+        # Static path, no untrusted input interpolated — safe cp of the generated feed data.
+        run: cp data/latest_news.json public/wire.json
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

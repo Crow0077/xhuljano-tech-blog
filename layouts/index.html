@@ -21,5 +21,12 @@
   <section class="writing-section" aria-labelledby="writing-title"><div class="section-top"><h2 id="writing-title">Notes on the work</h2><p>Original project notes, separate from the <a href="{{ "ai-news/" | relURL }}">aggregated AI News wire</a>.</p></div>{{ partial "writing-list.html" . }}<a class="all-work" href="{{ "writing/" | relURL }}">All writing <span aria-hidden="true">→</span></a></section>
   {{ partial "wire-teaser.html" . }}
   <section class="contact-section"><h2>More about the work</h2><p>Background, project sources, and a public way to get in touch.</p><div class="role-links"><a href="{{ "about/" | relURL }}">About ↗</a><a href="https://github.com/Crow0077">Contact on GitHub ↗</a></div></section>
+  <section class="site-note" aria-labelledby="site-note-title">
+    <div class="section-top"><h2 id="site-note-title">About this site</h2><p>How it is built and where its claims come from.</p></div>
+    <div class="site-note-body">
+      <p>Built with Hugo from a public repository; a scheduled workflow rebuilds it twice a day and collects the news wire from publisher feeds. Project descriptions link to source code, example output, or executed fixtures — not to promises.</p>
+      <div class="role-links"><a href="https://github.com/Crow0077/xhuljano-tech-blog">Repository ↗</a><a href="{{ "wire.json" | relURL }}">Wire as JSON ↗</a><a href="https://github.com/Crow0077">GitHub ↗</a></div>
+    </div>
+  </section>
 </div>
 {{- end }}

@@ -163,7 +163,10 @@ def collect(now: datetime | None = None, max_age_hours: int = 96) -> dict:
             break
     return {"generated_at": now.isoformat(timespec="seconds"),
             "generated_display": now.strftime("%b %d, %Y · %H:%M UTC"),
-            "sources_succeeded": succeeded, "source_errors": errors, "items": picked}
+            "sources_succeeded": succeeded, "source_errors": errors,
+            "sources_checked": [name for name, _ in SOURCES],
+            "max_age_hours": max_age_hours, "max_items": 12,
+            "items": picked}
 
 
 def main() -> None:
