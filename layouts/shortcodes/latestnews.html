@@ -1,13 +1,55 @@
 {{- $wire := site.Data.latest_news -}}
-<section class="news-wire" aria-label="Latest source headlines">
-  {{- if $wire }}
-  <p class="news-wire-status">Feed checked <time datetime="{{ $wire.generated_at }}">{{ $wire.generated_display }}</time> · {{ $wire.sources_succeeded }} sources reached</p>
-  {{- if $wire.items }}
-  <ol class="news-wire-list">
-  {{- range $wire.items }}
-    <li class="news-wire-item"><div class="news-wire-meta"><span>{{ .source }}</span><time datetime="{{ .published_at }}">{{ .display_date }}</time></div><h2><a href="{{ .url | safeURL }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a></h2></li>
+{{- if not $wire }}
+<p class="wire-empty">News feed has not been generated yet. No old headlines are being passed off as current.</p>
+{{- else }}
+<section class="wire" aria-label="Latest source headlines">
+  <p class="wire-status"><span class="wire-status-dot" aria-hidden="true"></span>Feed checked <time datetime="{{ $wire.generated_at }}">{{ $wire.generated_display }}</time> · {{ $wire.sources_succeeded }} sources reached{{ if $wire.source_errors }} · {{ len $wire.source_errors }} unreachable{{ end }}</p>
+  {{- $items := $wire.items }}
+  {{- if not $items }}
+  <p class="wire-empty">No headlines passed the freshness and source checks this run. This is a quiet feed, not a claim that nothing happened.</p>
+  {{- else }}
+  {{- $lead := index $items 0 }}
+  <article class="wire-lead wire-tone-{{ $lead.tone }}">
+    <div class="wire-lead-media">
+      {{- if $lead.image }}<img src="{{ $lead.image }}" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{{- end }}
+      <span class="wire-mark" aria-hidden="true">{{ upper (substr $lead.source 0 1) }}</span>
+    </div>
+    <div class="wire-lead-copy">
+      <p class="wire-meta"><span class="wire-source">{{ $lead.source }}</span><time datetime="{{ $lead.published_at }}">{{ $lead.display_date }}</time></p>
+      <h2><a href="{{ $lead.url | safeURL }}" target="_blank" rel="noopener noreferrer">{{ $lead.title }} <span aria-hidden="true">↗</span></a></h2>
+      <p class="wire-lead-note">The most recent headline on the wire, shown as published by {{ $lead.source }}. Not independently verified.</p>
+    </div>
+  </article>
+  {{- if gt (len $items) 1 }}
+  <div class="wire-grid" role="list">
+    {{- range $i, $it := first 9 $items }}
+    {{- if ne $i 0 }}
+    <a class="wire-card wire-tone-{{ $it.tone }}" href="{{ $it.url | safeURL }}" target="_blank" rel="noopener noreferrer" role="listitem">
+      <span class="wire-card-media">
+        {{- if $it.image }}<img src="{{ $it.image }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{{- end }}
+        <span class="wire-mark" aria-hidden="true">{{ upper (substr $it.source 0 1) }}</span>
+      </span>
+      <span class="wire-card-copy">
+        <span class="wire-meta"><span class="wire-source">{{ $it.source }}</span><time datetime="{{ $it.published_at }}">{{ $it.display_date }}</time></span>
+        <span class="wire-card-title">{{ $it.title }}</span>
+      </span>
+    </a>
+    {{- end }}
+    {{- end }}
+  </div>
   {{- end }}
-  </ol>
-  {{- else }}<p>No headlines passed the freshness and source checks this run. This is a quiet feed, not a claim that nothing happened.</p>{{- end }}
-  {{- else }}<p>News feed has not been generated yet. No old headlines are being passed off as current.</p>{{- end }}
+  {{- if gt (len $items) 9 }}
+  <div class="wire-tail">
+    <h3 class="wire-tail-head">Earlier headlines</h3>
+    <ol class="wire-tail-list">
+      {{- range $i, $it := $items }}
+      {{- if ge $i 9 }}
+      <li><a href="{{ $it.url | safeURL }}" target="_blank" rel="noopener noreferrer">{{ $it.title }} <span aria-hidden="true">↗</span></a><span class="wire-meta"><span class="wire-source">{{ $it.source }}</span><time datetime="{{ $it.published_at }}">{{ $it.display_date }}</time></span></li>
+      {{- end }}
+      {{- end }}
+    </ol>
+  </div>
+  {{- end }}
+  {{- end }}
 </section>
+{{- end }}

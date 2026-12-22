@@ -1,0 +1,27 @@
+{{- $wire := site.Data.latest_news }}
+{{- if $wire }}
+<section class="wire-section" aria-labelledby="wire-title">
+  <div class="section-top">
+    <h2 id="wire-title">From the wire</h2>
+    <p>Headlines pulled from publisher feeds at deploy time. A scheduled workflow refreshes them twice a day; titles and thumbnails belong to their publishers.</p>
+  </div>
+  {{- if $wire.items }}
+  <p class="wire-status wire-status-home"><span class="wire-status-dot" aria-hidden="true"></span>Feed checked <time datetime="{{ $wire.generated_at }}">{{ $wire.generated_display }}</time> · {{ $wire.sources_succeeded }} sources reached</p>
+  <div class="wire-teaser">
+    {{- range first 3 $wire.items }}
+    <a class="wire-tease wire-tone-{{ .tone }}" href="{{ .url | safeURL }}" target="_blank" rel="noopener noreferrer">
+      <span class="wire-tease-media">
+        {{- if .image }}<img src="{{ .image }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{{- end }}
+        <span class="wire-mark" aria-hidden="true">{{ upper (substr .source 0 1) }}</span>
+      </span>
+      <span class="wire-tease-copy">
+        <span class="wire-meta"><span class="wire-source">{{ .source }}</span><time datetime="{{ .published_at }}">{{ .display_date }}</time></span>
+        <span class="wire-tease-title">{{ .title }}</span>
+      </span>
+    </a>
+    {{- end }}
+  </div>
+  <a class="all-work" href="{{ "ai-news/" | relURL }}">The full wire <span aria-hidden="true">→</span></a>
+  {{- end }}
+</section>
+{{- end }}

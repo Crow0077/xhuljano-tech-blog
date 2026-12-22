@@ -8,6 +8,8 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from html import unescape
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -60,6 +62,47 @@ def canonical(raw: str) -> str | None:
     return urlunsplit((parts.scheme, parts.netloc.lower(), parts.path, query, ""))
 
 
+IMG_SRC = re.compile(r'<img[^>]+src=["\']([^"\']+)["\']', re.I)
+
+
+def clean_image(raw: str) -> str:
+    url = canonical(raw)
+    return url if url and len(url) <= 500 else ""
+
+
+def image_from(node: ET.Element) -> str:
+    """Publisher-supplied thumbnail: media:* first, then a first inline <img>."""
+    for el in node.iter():
+        tag = localname(el.tag).rsplit(":", 1)[-1]
+        if tag == "thumbnail":
+            url = clean_image(el.attrib.get("url", ""))
+            if url:
+                return url
+        elif tag in ("content", "enclosure"):
+            kind = el.attrib.get("type") or el.attrib.get("medium", "")
+            if kind.split("/")[0] == "image":
+                url = clean_image(el.attrib.get("url", ""))
+                if url:
+                    return url
+        elif tag == "link" and el.attrib.get("rel") == "enclosure":
+            if el.attrib.get("type", "").split("/")[0] == "image":
+                url = clean_image(el.attrib.get("href", ""))
+                if url:
+                    return url
+    for el in node.iter():
+        tag = localname(el.tag).rsplit(":", 1)[-1]
+        if tag in ("description", "summary", "encoded", "content") and el.text:
+            match = IMG_SRC.search(unescape(el.text))
+            if match:
+                return clean_image(match.group(1))
+    return ""
+
+
+def tone_for(url: str) -> int:
+    """Stable 0-4 palette slot per article URL; same article keeps its tile hue."""
+    return int(hashlib.sha256(url.encode("utf-8")).hexdigest(), 16) % 5
+
+
 def entries(xml_data: bytes, source: str, now: datetime, max_age: timedelta) -> list[dict]:
     root = ET.fromstring(xml_data)
     is_atom = localname(root.tag) == "feed"
@@ -84,7 +127,8 @@ def entries(xml_data: bytes, source: str, now: datetime, max_age: timedelta) -> 
             continue
         results.append({"source": source, "title": title, "url": url,
                         "published_at": published.isoformat(timespec="seconds"),
-                        "display_date": published.strftime("%b %d · %H:%M UTC")})
+                        "display_date": published.strftime("%b %d · %H:%M UTC"),
+                        "image": image_from(node), "tone": tone_for(url)})
     return results
 
 
