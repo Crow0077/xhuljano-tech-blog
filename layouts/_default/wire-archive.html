@@ -1,0 +1,32 @@
+{{- define "main" }}
+<div class="archive-page">
+  <h1 class="archive-title">{{ .Title }}</h1>
+  <div class="archive-intro">{{ .Content }}</div>
+  {{- $archive := site.Data.wire_archive }}
+  {{- $entries := slice }}
+  {{- if $archive }}{{ $entries = $archive.entries }}{{ end }}
+  {{- if not $entries }}
+  <p class="archive-empty">No archived wires yet. The archive records one snapshot per day and begins with the next deploy.</p>
+  {{- else }}
+  <p class="archive-count">{{ len $entries }} archived {{ if eq (len $entries) 1 }}day{{ else }}days{{ end }} · kept for 30 days</p>
+  {{- range $entry := $entries }}
+  {{- $wire := $entry.wire }}
+  <section class="archive-day" aria-label="Wire for {{ $entry.date }}">
+    <h2 class="archive-day-title">{{ (time $entry.date).Format "January 2, 2006" }}</h2>
+    <p class="archive-meta"><span class="wire-status-dot" aria-hidden="true"></span>{{ $wire.sources_succeeded }} sources · {{ len $wire.items }} headlines · checked <time datetime="{{ $wire.generated_at }}">{{ $wire.generated_display }}</time></p>
+    {{- if $wire.items }}
+    <ol class="archive-headlines">
+      {{- range $wire.items }}
+      <li>
+        <a href="{{ .url | safeURL }}" target="_blank" rel="noopener noreferrer">{{ .title }} <span aria-hidden="true">↗</span></a>
+        <span class="wire-meta"><span class="wire-source">{{ .source }}</span><time datetime="{{ .published_at }}">{{ .display_date }}</time></span>
+      </li>
+      {{- end }}
+    </ol>
+    {{- end }}
+  </section>
+  {{- end }}
+  {{- end }}
+  <p class="archive-back"><a href="{{ "ai-news/" | relURL }}">← Current wire</a></p>
+</div>
+{{- end }}

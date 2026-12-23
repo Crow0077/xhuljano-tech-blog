@@ -65,6 +65,7 @@
     <summary>How this wire is collected</summary>
     <p>Twice a day, a scheduled workflow reads {{ len $wire.sources_checked }} publisher feeds ({{ delimit $wire.sources_checked ", " }}), keeps headlines from the last {{ $wire.max_age_hours | default 96 }} hours, drops duplicates and sponsored items, and shows up to {{ $wire.max_items | default 12 }} — at most 3 per source. Titles, dates, and thumbnails are the publishers'; nothing here is rewritten or independently verified.</p>
     <p><a href="{{ "wire.json" | relURL }}">wire.json ↗</a> — the same data as JSON, regenerated on every deploy.</p>
+    <p><a href="{{ "wire-archive/" | relURL }}">Wire archive →</a> — browse previous days' headlines (kept 30 days).</p>
   </details>
   {{- end }}
   {{- end }}

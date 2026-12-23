@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -40,6 +40,13 @@ jobs:
         run: python3 -m unittest discover -s scripts -p 'test_update_news.py' -v
       - name: Refresh dated news wire
         run: python3 scripts/update_news.py
+
+      - name: Snapshot wire archive
+        # Best-effort: commits the day's wire with [skip ci] so the snapshot push
+        # cannot retrigger this workflow, and never blocks the deploy. No untrusted
+        # input is interpolated into the shell — the commit message is a static string.
+        continue-on-error: true
+        run: python3 scripts/snapshot_archive.py
 
       - name: Setup Pages
         id: pages
