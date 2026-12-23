@@ -21,8 +21,8 @@
   {{- $lead := index $items 0 }}
   <article class="wire-lead wire-tone-{{ $lead.tone }}" data-source="{{ $lead.source }}">
     <div class="wire-lead-media">
-      {{- if $lead.image }}<img src="{{ $lead.image }}" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{{- end }}
       <span class="wire-mark" aria-hidden="true">{{ upper (substr $lead.source 0 1) }}</span>
+      {{- if $lead.image }}<img src="{{ $lead.image }}" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{{- end }}
     </div>
     <div class="wire-lead-copy">
       <p class="wire-meta"><span class="wire-source">{{ $lead.source }}</span><time datetime="{{ $lead.published_at }}">{{ $lead.display_date }}</time></p>
@@ -36,8 +36,8 @@
     {{- if ne $i 0 }}
     <a class="wire-card wire-tone-{{ $it.tone }}" href="{{ $it.url | safeURL }}" target="_blank" rel="noopener noreferrer" role="listitem" data-source="{{ $it.source }}">
       <span class="wire-card-media">
-        {{- if $it.image }}<img src="{{ $it.image }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{{- end }}
         <span class="wire-mark" aria-hidden="true">{{ upper (substr $it.source 0 1) }}</span>
+        {{- if $it.image }}<img src="{{ $it.image }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{{- end }}
       </span>
       <span class="wire-card-copy">
         <span class="wire-meta"><span class="wire-source">{{ $it.source }}</span><time datetime="{{ $it.published_at }}">{{ $it.display_date }}</time></span>
