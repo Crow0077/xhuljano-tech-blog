@@ -1,0 +1,13 @@
+{{- define "main" }}
+<div class="nf-page">
+  <p class="nf-code">404</p>
+  <h1 class="nf-title">Page not found</h1>
+  <p class="nf-text">That page doesn't exist. The wire moves and some links expire, but the work is all still here.</p>
+  <p class="nf-links">
+    <a href="{{ "/" | relURL }}">← Home</a>
+    <a href="{{ "projects/" | relURL }}">Work</a>
+    <a href="{{ "ai-news/" | relURL }}">AI news</a>
+    <a href="{{ "shipped/" | relURL }}">Shipped log</a>
+  </p>
+</div>
+{{- end }}

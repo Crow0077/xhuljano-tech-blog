@@ -3,6 +3,7 @@ title: "Wire archive"
 date: 2026-12-23
 draft: false
 layout: wire-archive
+description: "Daily snapshots of the AI news wire, kept for 30 days — the wire's rolling memory."
 ShowToc: false
 ---
 

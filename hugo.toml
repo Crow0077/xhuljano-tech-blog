@@ -11,6 +11,8 @@ buildDrafts = false
 [params]
   env = "production"
   description = "Xhuljano Caushllari's portfolio: agent audit tools, a three-machine homelab, and notes on checking the work."
+  # Site-wide social share card; og:image / twitter:image fallback for every page.
+  images = ["og-image.png"]
   author = "Xhuljano Caushllari"
   defaultTheme = "dark"
   disableThemeToggle = true

@@ -164,6 +164,13 @@ body:has(.work-index) .main{max-width:1200px}.work-index .post-content{max-width
 .sha{color:var(--p-muted);opacity:.8}
 .shipped-back{margin-top:28px}
 .shipped-back a{color:var(--p-accent);font:.75rem var(--p-mono)}
+.nf-page{max-width:640px;padding:56px 0}
+.nf-code{font:400 clamp(4rem,9vw,7rem)/1 var(--p-display);letter-spacing:-.04em;color:var(--p-accent);margin:0 0 12px}
+.nf-title{font:400 clamp(1.6rem,3vw,2.2rem)/1.15 var(--p-display);letter-spacing:-.03em;margin:0 0 16px}
+.nf-text{color:var(--p-subtle);line-height:1.7;margin:0 0 26px;max-width:46rem}
+.nf-links{display:flex;flex-wrap:wrap;gap:22px;margin:0}
+.nf-links a{color:var(--p-accent);font:.8rem var(--p-mono);text-decoration:none;border-bottom:1px solid transparent}
+.nf-links a:hover{border-bottom-color:var(--p-accent)}
 body:has(.wire-page) .main{max-width:1240px}
 .wire-page-title{font:400 clamp(2.1rem,3.4vw,3.1rem)/1.1 var(--p-display);letter-spacing:-.04em;margin:0 0 14px}
 .wire-page-content{max-width:none}

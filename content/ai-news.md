@@ -3,6 +3,7 @@ title: "AI News"
 date: 2026-10-12
 draft: false
 layout: ai-news
+description: "Source-linked AI headlines, refreshed automatically — shown as published, not independently verified."
 ShowToc: false
 ---
 
