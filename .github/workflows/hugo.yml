@@ -48,6 +48,10 @@ jobs:
         continue-on-error: true
         run: python3 scripts/snapshot_archive.py
 
+      - name: Generate changelog
+        # Derived from git history (full checkout); static command, no interpolation.
+        run: python3 scripts/build_changelog.py
+
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
