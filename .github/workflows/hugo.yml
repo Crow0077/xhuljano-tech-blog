@@ -48,10 +48,6 @@ jobs:
         continue-on-error: true
         run: python3 scripts/snapshot_archive.py
 
-      - name: Generate changelog
-        # Derived from git history (full checkout); static command, no interpolation.
-        run: python3 scripts/build_changelog.py
-
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
@@ -70,6 +66,10 @@ jobs:
       - name: Expose wire JSON
         # Static path, no untrusted input interpolated — safe cp of the generated feed data.
         run: cp data/latest_news.json public/wire.json
+
+      - name: Expose wire RSS
+        # Generated from the wire data (public/ exists post-build); static command, no interpolation.
+        run: python3 scripts/build_wire_rss.py
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

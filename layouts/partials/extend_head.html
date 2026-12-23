@@ -1,5 +1,8 @@
 <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
 <link rel="apple-touch-icon" href="{{ "favicon.svg" | relURL }}">
+{{- if eq .Layout "ai-news" }}
+<link rel="alternate" type="application/rss+xml" title="AI News Wire" href="{{ "wire.xml" | relURL }}">
+{{- end }}
 <style>html,body{overflow-x:clip}</style>
 {{- $portfolio := resources.Get "css/portfolio.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $portfolio.RelPermalink }}" integrity="{{ $portfolio.Data.Integrity }}">

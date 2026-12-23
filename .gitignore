@@ -18,6 +18,4 @@ node_modules/
 
 # Generated on every Pages build; timestamp must reflect a successful feed check
 data/latest_news.json
-# Derived from git history; regenerated on every Pages build
-data/changelog.json
 scripts/__pycache__/
